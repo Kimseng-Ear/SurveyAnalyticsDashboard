@@ -1,0 +1,173 @@
+response_id,submit_time,province,age_group,score,device,recommend,comment
+1001,2026-01-12 09:10,Phnom Penh,18-24,5,mobile,yes,
+1002,2026-01-12 09:15,Kandal,25-34,4,desktop,yes,
+1003,2026-01-12 09:18,siem reap,18-24,2,mobile,no,
+1004,2026-01-12 09:28,Battambang,35-44,,tablet,no,
+1004,2026-01-12 09:28,Battambang,35-44,,tablet,no,
+1005,2026/01/12 10:00, PHNOM PENH ,25-34,3,mobile,yes,
+1006,,Kampot,18-24,4,,yes,
+1007,2026-01-12 09:10,Phnom Penh,18-24,5,mobile,yes,Very good service
+1008,2026-01-12 09:15,Kandal,25-34,4,desktop,yes,good
+1009,2026-01-12 09:18,siem reap,18-24,2,mobile,no,too slow
+1010,2026-01-12 09:28,Battambang,35-44,,tablet,no,not bad
+1011,2026-01-12 09:28,Battambang,35-44,,tablet,no,not bad
+1012,2026/01/12 10:00, PHNOM PENH ,25-34,3,mobile,yes,ok
+1013,,Kampot,18-24,4,,yes,nice service
+1014,2026-13-01 08:00,Banteay Meanchey,24-18,five,mobile,Yes,goooood
+1015,2026-01-12 11:00,Takeo,25-34,6,Desktop,maybe,excellent!!!!
+1016,2026-01-12 11:15,SiemReap,18-24,1,mobile ,no,bad service??
+1017,12-01-2026 11:20,Kandal,25-34,3,tablet,yes,it is fine
+1018,2026-01-12 11:45,Phnom Penh,18-24,-1,mobile,y,very late
+1019,2026-01-12 12:00,Kep,,4,MOBILE,n,good but expensive
+1020,2026-01-12 12:10,kampot,35-44,3.5,desktop,yes,normal
+1021,2026-01-12 12:30,Battambang,45-54,2,tablet,no,
+1022,2026/01/18 10:37,KAMPONG CHAM,25-34,five,mobile,yes,Clean interface
+1023,2026-01-17 05:28,Preah Sihanouk,35-44,5,tablet,no,
+1024,2026-01-19 02:55,Kampong Cham,25-34,3,tablet,no,
+1025,2026-01-23 15:58,Banteay Meanchey,45-54,1,desktop,no,Responsive design
+1026,2026-01-19 15:02,Preah Sihanouk,25-34,3,tablet,no,
+1027,2026-01-17 18:14,Battambang,55+,3,desktop,no,
+1028,2026-01-19 01:43,Battambang,45-54,5,mobile,no,Responsive design
+1029,2026-01-15 14:03,Phnom Penh,45-54,5,tablet,no,
+1030,2026-01-15 10:27,Phnom Penh,35-44,5,mobile,no,
+1031,2026-01-15 20:27,Battambang,18-24,5,mobile,no,Wait time was long
+1032,2026/01/21 21:40,Kampong Cham,18-24,3,mobile,yes,
+1033,2026-01-15 10:57,Kandal,35-44,5,tablet,no,
+1034,2026-01-19 09:08,PHNOM PENH,55+,2,desktop,yes,The app crashed once
+1035,2026-01-15 12:36,Kampot,45-54,2,mobile,yes,
+1036,2026-01-22 04:32,Takeo,25-34,2,desktop,no,
+1037,,Siem Reap,55+,2,tablet,yes,Great service!
+1038,2026-01-22 21:43,Kampot,55+,5,tablet,yes,
+1039,2026-01-18 16:00,Phnom Penh,18-24,5,tablet,no,
+1040,2026-01-23 06:51,Takeo,35-44,5,mobile,no,The app crashed once
+1041,2026-01-20 21:17,Banteay Meanchey,45-54,3,mobile,no,
+1042,2026/01/19 07:56, Siem Reap ,18-24,3,desktop,yes,
+1043,2026-01-21 13:28,Kandal,55+,3,tablet,no,Will use again
+1044,2026-01-20 22:17,Preah Sihanouk,18-24,1,tablet,no,
+1045,2026-01-16 08:55,Takeo,55+,5,desktop,yes,
+1046,2026-01-18 04:37,KEP,45-54,2,desktop,yes,Too expensive
+1047,2026-01-19 06:21,Phnom Penh,35-44,five,desktop,no,
+1048,2026-01-16 05:33,Kandal,18-24,4,mobile,yes,
+1049,2026-01-22 20:15,Siem Reap,18-24,1,tablet,no,Wait time was long
+1050,2026-01-22 09:46,Phnom Penh,45-54,5,tablet,no,
+1051,2026-01-21 01:46,Kep,45-54,5,desktop,no,
+1052,2026/01/19 08:43,Battambang,25-34,3,mobile,no,Amazing!
+1053,2026-01-20 16:25,Battambang,55+,3,tablet,no,
+1054,2026-01-16 06:59,Battambang,45-54,2,mobile,no,
+1055,2026-01-17 06:14,Siem Reap,25-34,2,mobile,no,Clean interface
+1056,2026-01-18 17:54,Kampot,18-24,3,tablet,no,
+1057,2026-01-23 14:55,Siem Reap,45-54,1,tablet,yes,
+1058,2026-01-15 08:06,KANDAL,25-34,2,desktop,yes,Good value for money
+1059,2026-01-19 02:50,Kampot,18-24,5,desktop,yes,
+1060,2026-01-17 04:49,Kep,45-54,2,tablet,yes,
+1061,2026-01-15 19:03,Takeo,55+,1,tablet,no,Good value for money
+1062,2026/01/16 01:59, Takeo ,45-54,2,mobile,yes,
+1063,2026-01-17 12:43,Preah Sihanouk,18-24,5,mobile,yes,
+1064,2026-01-23 10:24,Preah Sihanouk,35-44,5,desktop,yes,Good value for money
+1065,2026-01-15 08:03,Kampong Cham,35-44,1,desktop,yes,
+1066,2026-01-23 09:08,Kampong Cham,45-54,1,desktop,no,
+1067,,Kandal,45-54,2,desktop,yes,Highly recommended
+1068,2026-01-20 19:47,Takeo,45-54,4,mobile,yes,
+1069,2026-01-17 12:05,Takeo,35-44,3,desktop,no,
+1070,2026-01-21 04:14,BANTEAY MEANCHEY,45-54,2,tablet,yes,Responsive design
+1071,2026-01-19 21:53,Kampong Cham,55+,5,desktop,no,
+1072,2026/01/21 00:06,Kandal,25-34,five,desktop,no,
+1073,2026-01-17 03:42,Kandal,45-54,1,mobile,no,Excellent quality
+1074,2026-01-21 03:21,Takeo,18-24,4,tablet,no,
+1075,2026-01-17 22:31,Preah Sihanouk,55+,5,mobile,no,
+1076,2026-01-16 21:42,Banteay Meanchey,25-34,2,mobile,no,Excellent quality
+1077,2026-01-21 21:03,Preah Sihanouk,35-44,3,mobile,yes,
+1078,2026-01-17 23:40,Kampong Cham,55+,4,desktop,no,
+1079,2026-01-17 18:38,Siem Reap,35-44,2,tablet,yes,Clean interface
+1080,2026-01-20 10:26,Phnom Penh,35-44,5,tablet,yes,
+1081,2026-01-21 08:53,Banteay Meanchey,18-24,3,mobile,yes,
+1082,2026/01/15 17:18,KEP,45-54,4,desktop,yes,A bit slow but okay
+1083,2026-01-15 23:48,Battambang,35-44,5,desktop,yes,
+1084,2026-01-21 23:22,Banteay Meanchey,55+,1,desktop,yes,
+1085,2026-01-21 01:16,Battambang,55+,2,tablet,no,Responsive design
+1086,2026-01-18 21:07,Battambang,45-54,5,tablet,no,
+1087,2026-01-18 21:24,Phnom Penh,35-44,5,mobile,yes,
+1088,2026-01-16 10:26,Kampot,55+,1,tablet,yes,Wait time was long
+1089,2026-01-15 13:25,Banteay Meanchey,35-44,3,tablet,yes,
+1090,2026-01-22 02:35,Siem Reap,18-24,2,mobile,yes,
+1091,2026-01-17 05:34,Battambang,25-34,1,desktop,yes,Amazing!
+1092,2026/01/23 02:43,Takeo,18-24,1,desktop,yes,
+1093,2026-01-23 14:13,Kep,45-54,3,tablet,yes,
+1094,2026-01-17 00:25,TAKEO,55+,2,mobile,no,A bit slow but okay
+1095,2026-01-18 02:09,Preah Sihanouk,18-24,1,mobile,yes,
+1096,2026-01-21 19:15,Preah Sihanouk,45-54,2,mobile,no,
+1097,,Preah Sihanouk,18-24,five,mobile,yes,Very helpful staff
+1098,2026-01-17 22:28,Kep,55+,2,mobile,no,
+1099,2026-01-17 07:49,Kandal,25-34,5,desktop,no,
+1100,2026-01-21 10:52,Kampot,25-34,5,desktop,yes,Amazing!
+1101,2026-01-19 12:37,Siem Reap,18-24,3,mobile,yes,
+1102,2026/01/16 15:42, Banteay Meanchey ,35-44,2,desktop,no,
+1103,2026-01-17 07:39,Phnom Penh,55+,5,desktop,no,Not satisfied
+1104,2026-01-22 07:01,Takeo,55+,5,tablet,no,
+1105,2026-01-20 10:03,Kampong Cham,25-34,5,tablet,no,
+1106,2026-01-18 09:15,KAMPONG CHAM,25-34,5,tablet,yes,The app crashed once
+1107,2026-01-23 04:07,Kandal,25-34,5,tablet,yes,
+1108,2026-01-18 23:57,Battambang,25-34,2,desktop,yes,
+1109,2026-01-23 15:50,Preah Sihanouk,35-44,3,desktop,yes,A bit slow but okay
+1110,2026-01-18 22:56,Kep,55+,5,tablet,yes,
+1111,2026-01-15 12:38,Phnom Penh,55+,5,desktop,no,
+1112,2026/01/20 09:13,Banteay Meanchey,35-44,2,tablet,no,Great service!
+1113,2026-01-16 15:11,Takeo,35-44,5,mobile,yes,
+1114,2026-01-21 18:08,Battambang,18-24,1,desktop,no,
+1115,2026-01-22 20:44,Takeo,25-34,4,desktop,no,Not satisfied
+1116,2026-01-23 16:08,Kampong Cham,55+,5,tablet,no,
+1117,2026-01-22 01:39,Battambang,45-54,2,mobile,no,
+1118,2026-01-20 05:56,SIEM REAP,55+,2,desktop,no,Good value for money
+1119,2026-01-22 03:49,Kampong Cham,55+,5,mobile,no,
+1120,2026-01-19 15:56,Kep,25-34,2,desktop,yes,
+1121,2026-01-19 05:57,Phnom Penh,25-34,4,mobile,yes,Too expensive
+1122,2026/01/15 16:21, Kampong Cham ,35-44,five,mobile,yes,
+1123,2026-01-17 22:14,Battambang,55+,3,mobile,yes,
+1124,2026-01-22 09:25,Kampot,35-44,2,desktop,yes,Could be better
+1125,2026-01-19 09:03,Banteay Meanchey,25-34,5,desktop,yes,
+1126,2026-01-21 15:30,Battambang,25-34,4,mobile,no,
+1127,,Battambang,45-54,4,tablet,yes,Wait time was long
+1128,2026-01-21 20:59,Kampong Cham,35-44,2,mobile,no,
+1129,2026-01-22 16:23,Siem Reap,18-24,2,mobile,no,
+1130,2026-01-22 11:50,PREAH SIHANOUK,45-54,2,tablet,yes,Could be better
+1131,2026-01-20 11:02,Kandal,18-24,4,desktop,no,
+1132,2026/01/18 23:07,Kampong Cham,18-24,1,mobile,yes,
+1133,2026-01-19 16:16,Banteay Meanchey,55+,3,tablet,yes,Could be better
+1134,2026-01-17 21:10,Preah Sihanouk,45-54,1,mobile,yes,
+1135,2026-01-19 16:34,Siem Reap,18-24,3,tablet,yes,
+1136,2026-01-19 14:24,Kampong Cham,25-34,4,tablet,no,Wait time was long
+1137,2026-01-22 22:58,Preah Sihanouk,45-54,3,desktop,no,
+1138,2026-01-19 10:03,Kampot,25-34,3,desktop,no,
+1139,2026-01-15 21:37,Kandal,55+,3,desktop,no,Wait time was long
+1140,2026-01-23 09:20,Kandal,45-54,5,desktop,no,
+1141,2026-01-22 12:43,Kep,25-34,3,mobile,no,
+1142,2026/01/22 22:54,TAKEO,55+,5,mobile,no,Great service!
+1143,2026-01-19 20:51,Kampot,45-54,4,desktop,yes,
+1144,2026-01-18 19:12,Siem Reap,45-54,3,mobile,no,
+1145,2026-01-19 09:32,Banteay Meanchey,25-34,1,tablet,no,Could be better
+1146,2026-01-22 14:53,Preah Sihanouk,25-34,3,desktop,yes,
+1147,2026-01-21 20:19,Preah Sihanouk,45-54,five,mobile,yes,
+1148,2026-01-17 18:36,Phnom Penh,18-24,4,tablet,yes,Too expensive
+1149,2026-01-16 05:13,Siem Reap,25-34,2,desktop,no,
+1150,2026-01-21 14:24,Kandal,18-24,4,mobile,no,
+1151,2026-01-19 02:02,Siem Reap,35-44,3,tablet,no,Great service!
+1152,2026/01/15 10:13,Siem Reap,35-44,1,mobile,no,
+1153,2026-01-18 20:45,Takeo,45-54,4,desktop,no,
+1154,2026-01-22 17:56,BATTAMBANG,25-34,4,tablet,yes,Amazing!
+1155,2026-01-23 08:52,Takeo,18-24,1,desktop,yes,
+1156,2026-01-16 04:46,Takeo,55+,1,mobile,yes,
+1157,,Kampong Cham,55+,1,mobile,no,The app crashed once
+1158,2026-01-21 16:42,Kampong Cham,55+,5,tablet,no,
+1159,2026-01-23 13:33,Kep,35-44,3,mobile,yes,
+1160,2026-01-20 09:44,Preah Sihanouk,45-54,5,mobile,no,The app crashed once
+1161,2026-01-18 15:51,Kampong Cham,35-44,3,mobile,yes,
+1162,2026/01/23 03:50, Kampot ,35-44,2,desktop,no,
+1163,2026-01-15 22:12,Phnom Penh,18-24,5,mobile,yes,Excellent quality
+1164,2026-01-22 16:17,Kep,55+,2,tablet,yes,
+1165,2026-01-21 13:08,Takeo,25-34,5,tablet,no,
+1166,2026-01-21 13:42,KEP,25-34,5,tablet,yes,Very helpful staff
+1167,2026-01-20 01:17,Kandal,45-54,3,tablet,yes,
+1168,2026-01-22 12:55,Banteay Meanchey,35-44,4,desktop,yes,
+1169,2026-01-19 22:58,Preah Sihanouk,45-54,5,mobile,no,Will use again
+1170,2026-01-18 20:41,Kandal,35-44,3,tablet,no,
+1171,2026-01-16 23:56,Siem Reap,55+,2,desktop,yes,

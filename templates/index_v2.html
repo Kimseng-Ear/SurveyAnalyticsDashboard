@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | Survey Insights</title>
+
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #22d3ee;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(34, 211, 238, 0.1) 0px, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+        }
+
+        .kpi-info h3 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-info .value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Chart Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-container {
+            position: relative;
+            flex-grow: 1;
+            min-height: 320px;
+            width: 100%;
+        }
+
+        .chart-card.full-width {
+            grid-column: span 2;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        /* Tables */
+        .table-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .table-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 1rem 0.75rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--glass-border);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem 0.75rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Insight Box */
+        .insight-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(34, 211, 238, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .insight-icon {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .insight-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .insight-text p {
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+
+            .dashboard-grid,
+            .table-section {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card.full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body onclick="handleDashboardClick(event)">
+    <div class="container" id="main-container">
+        <header>
+            <div class="header-content">
+                <h1>Survey Analytics Dashboard</h1>
+                <p>Real-time insights from survey responses across regions and demographics.</p>
+            </div>
+            <div id="filter-indicator" style="display: none; align-items: center; gap: 1rem;">
+                <span class="badge"
+                    style="background: rgba(34, 211, 238, 0.1); color: var(--accent); border-color: rgba(34, 211, 238, 0.2);">
+                    Filtering: <span id="active-filter-name">None</span>
+                </span>
+                <button onclick="resetFilters()" class="badge"
+                    style="cursor: pointer; background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2);">
+                    <i class="fas fa-times" style="margin-right: 5px;"></i> Reset
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="icon-box">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3>Total Responses</h3>
+                    <div class="value">{{ total_responses }}</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="icon-box">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3>Average Score</h3>
+                    <div class="value">{{ average_score }}</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="icon-box">
+                    <i class="fas fa-arrow-trend-down"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3>Min Score</h3>
+                    <div class="value">{{ min_score }}</div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="icon-box">
+                    <i class="fas fa-arrow-trend-up"></i>
+                </div>
+                <div class="kpi-info">
+                    <h3>Max Score</h3>
+                    <div class="value">{{ max_score }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insight Card -->
+        <div class="insight-card" style="margin-bottom: 2.5rem;">
+            <div class="insight-icon">
+                <i class="fas fa-lightbulb" style="font-size: 2rem;"></i>
+            </div>
+            <div class="insight-text">
+                <h4>Smart Insight</h4>
+                <p>{{ insight | safe }}</p>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="dashboard-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>Responses by Province</h2>
+                    <i class="fas fa-chart-column text-muted"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="provinceChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>Score Distribution</h2>
+                    <i class="fas fa-chart-pie text-muted"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="scoreDistChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>Survey Response Volume</h2>
+                    <i class="fas fa-chart-line text-muted"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="volumeTrendChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h2>Satisfaction by Age Group</h2>
+                    <i class="fas fa-users-rectangle text-muted"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ageScoreChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card full-width">
+                <div class="chart-header">
+                    <h2>Average Score by Device</h2>
+                    <i class="fas fa-laptop-code text-muted"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="deviceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tables Section -->
+        <div class="table-section">
+            <div class="table-card">
+                <div class="chart-header">
+                    <h2>Detailed Province Summary</h2>
+                    <i class="fas fa-map-location-dot text-muted"></i>
+                </div>
+                <div class="table-container" id="province-table-container">
+                    <!-- Dynamic Table -->
+                </div>
+            </div>
+            <div class="table-card">
+                <div class="chart-header">
+                    <h2>Age Group Summary</h2>
+                    <i class="fas fa-database text-muted"></i>
+                </div>
+                <div class="table-container" id="age-table-container">
+                    <!-- Dynamic Table -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- GLOBAL STATE ---
+        let fullData = {{ full_data | tojson }};
+        let charts = {};
+        let activeFilters = {
+            province: null,
+            score: null,
+            age_group: null
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDashboard(fullData);
+        });
+
+        function renderDashboard(data) {
+            // 1. Update KPIs - Robust against NaN/Null
+            const scores = data.map(d => parseFloat(d.score)).filter(s => !isNaN(s) && isFinite(s));
+
+            const total = data.length;
+            const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : "0.00";
+            const min = scores.length ? Math.min(...scores).toFixed(1) : "0.0";
+            const max = scores.length ? Math.max(...scores).toFixed(1) : "0.0";
+
+            document.querySelectorAll('.value')[0].innerText = total;
+            document.querySelectorAll('.value')[1].innerText = avg;
+            document.querySelectorAll('.value')[2].innerText = min;
+            document.querySelectorAll('.value')[3].innerText = max;
+
+            // 2. Prepare Aggregations
+            const provinceAgg = aggregate(data, 'province');
+            const scoreAgg = aggregate(data, 'score', true);
+            const deviceAgg = aggregateMean(data, 'device', 'score');
+            const ageAgg = aggregateMean(data, 'age_group', 'score');
+            const dailyAgg = aggregate(data, 'submit_time', false, true);
+
+            // 3. Update Charts
+            updateChart('provinceChart', 'bar', provinceAgg.labels, provinceAgg.values, 'Responses', '#6366f1', 'province');
+            updateChart('scoreDistChart', 'doughnut', scoreAgg.labels, scoreAgg.values, 'Frequency', ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6'], 'score');
+            updateChart('ageScoreChart', 'bar', ageAgg.labels, ageAgg.values, 'Avg Score', '#22d3ee', 'age_group', 'y');
+            updateChart('volumeTrendChart', 'line', dailyAgg.labels, dailyAgg.values, 'Daily Responses', '#6366f1', null, 'x', true);
+            updateChart('deviceChart', 'line', deviceAgg.labels, deviceAgg.values, 'Avg Score', '#22d3ee', null, 'x');
+
+            // 4. Update Tables
+            renderTable('province-table-container', ['Province', 'Responses'], provinceAgg.labels.map((l, i) => [l, provinceAgg.values[i]]));
+            renderTable('age-table-container', ['Age Group', 'Avg Score'], ageAgg.labels.map((l, i) => [l, ageAgg.values[i]]));
+
+            // 5. Update UI Indicators
+            updateFilterUI();
+        }
+
+        function updateChart(id, type, labels, values, label, color, filterKey = null, axis = 'x', isFill = false) {
+            const ctx = document.getElementById(id).getContext('2d');
+            if (charts[id]) {
+                charts[id].data.labels = labels;
+                charts[id].data.datasets[0].data = values;
+                charts[id].update();
+                return;
+            }
+
+            charts[id] = new Chart(ctx, {
+                type: type,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: label,
+                        data: values,
+                        backgroundColor: Array.isArray(color) ? color : (type === 'line' ? 'transparent' : color.replace(')', ', 0.6)')),
+                        borderColor: Array.isArray(color) ? '#fff' : color,
+                        borderWidth: type === 'line' ? 3 : 1,
+                        fill: isFill,
+                        tension: 0.4,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: axis,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: type === 'doughnut', position: 'bottom' } },
+                    scales: (type === 'doughnut') ? {} : {
+                        y: { beginAtZero: true, grid: { borderDash: [5, 5], color: 'rgba(255,255,255,0.05)' } },
+                        x: { grid: { display: false } }
+                    },
+                    onClick: (evt, item) => {
+                        if (item.length > 0 && filterKey) {
+                            const index = item[0].index;
+                            applyFilter(filterKey, labels[index]);
+                            evt.native.stopPropagation(); // Prevent bubble to body
+                        } else {
+                            resetFilters();
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderTable(containerId, headers, rows) {
+            const container = document.getElementById(containerId);
+            let html = '<table><thead><tr>';
+            headers.forEach(h => html += `<th>${h}</th>`);
+            html += '</tr></thead><tbody>';
+            rows.forEach(row => {
+                html += '<tr>';
+                row.forEach(cell => html += `<td>${cell}</td>`);
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function applyFilter(key, value) {
+            activeFilters[key] = value;
+            processFilters();
+        }
+
+        function processFilters() {
+            let filtered = fullData;
+            Object.keys(activeFilters).forEach(key => {
+                if (activeFilters[key] !== null) {
+                    filtered = filtered.filter(d => d[key] == activeFilters[key]);
+                }
+            });
+            renderDashboard(filtered);
+        }
+
+        function updateFilterUI() {
+            const activeStrings = Object.entries(activeFilters)
+                .filter(([k, v]) => v !== null)
+                .map(([k, v]) => `${k.replace('_', ' ')}: ${v}`);
+
+            const indicator = document.getElementById('filter-indicator');
+            if (activeStrings.length > 0) {
+                indicator.style.display = 'flex';
+                document.getElementById('active-filter-name').innerText = activeStrings.join(' | ');
+            } else {
+                indicator.style.display = 'none';
+            }
+        }
+
+        function resetFilters() {
+            activeFilters = { province: null, score: null, age_group: null };
+            renderDashboard(fullData);
+        }
+
+        function handleDashboardClick(e) {
+            // Reset if clicking the background of the container or body
+            if (e.target.id === 'main-container' || e.target.tagName === 'BODY') {
+                resetFilters();
+            }
+        }
+
+        function aggregate(data, key, isNumeric = false, isDate = false) {
+            let counts = {};
+            data.forEach(d => {
+                let val = d[key];
+                if (isDate && val) val = val.split(' ')[0];
+                if (val == null) return;
+                counts[val] = (counts[val] || 0) + 1;
+            });
+            let sortedKeys = Object.keys(counts).sort();
+            if (isNumeric) sortedKeys.sort((a, b) => a - b);
+            return { labels: sortedKeys, values: sortedKeys.map(k => counts[k]) };
+        }
+
+        function aggregateMean(data, groupKey, valKey) {
+            let sums = {}, counts = {};
+            data.forEach(d => {
+                let group = d[groupKey];
+                let val = d[valKey];
+                if (group == null || val == null) return;
+                sums[group] = (sums[group] || 0) + val;
+                counts[group] = (counts[group] || 0) + 1;
+            });
+            let sortedGroups = Object.keys(sums).sort();
+            return { labels: sortedGroups, values: sortedGroups.map(g => (sums[g] / counts[g]).toFixed(2)) };
+        }
+    </script>
+</body>
+
+</html>
